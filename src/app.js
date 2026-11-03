@@ -10,6 +10,10 @@ const authRoutes = require('./routes/auth.routes');
 const app = express();
 
 const cors = require('cors');
+
+const pool = require('./config/db');
+const { crearRouter } = require('./modulo-seguridad');
+
 app.use(cors());
 
 // Permite leer el cuerpo de las peticiones en formato JSON
@@ -32,6 +36,8 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 
 app.use('/api', cursosRoutes);
+
+app.use('/api', crearRouter(pool));
 
 // Ruta no encontrada
 app.use((req, res) => {

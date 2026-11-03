@@ -3,7 +3,10 @@
 // Trabaja sobre la tabla "usuario" del proyecto Easy Sinfony.
 // ---------------------------------------------------------------------
 const bcrypt = require('bcryptjs');
+
 const pool = require('../config/db');
+
+const { firmarToken } = require('../modulo-seguridad');
 
 // Cuantas "rondas" de cifrado usa bcrypt (mas alto = mas seguro pero mas lento)
 const RONDAS_BCRYPT = 10;
@@ -112,6 +115,7 @@ async function iniciarSesion(req, res) {
     return res.status(200).json({
       exito: true,
       mensaje: 'Autenticacion satisfactoria.',
+      token: firmarToken(usuario),
       usuario: {
         id_usuario: usuario.id_usuario,
         nombre: usuario.nombre,
