@@ -6,8 +6,8 @@ if not exist node_modules (
   call npm install
 )
 echo.
-echo Abriendo la aplicacion en el navegador...
-start "" "%~dp0frontend\index.html"
+echo Abriendo la aplicacion en el navegador en unos segundos...
+start "" cmd /c "timeout /t 3 /nobreak >nul & start http://localhost:3000/app/index.html"
 echo Iniciando la API en http://localhost:3000 (cierra esta ventana para detenerla)
 call npm start
 pause

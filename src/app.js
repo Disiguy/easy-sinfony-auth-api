@@ -2,6 +2,7 @@
 // Configuracion de la aplicacion Express (middlewares y rutas).
 // ---------------------------------------------------------------------
 const express = require('express');
+const path = require('path');
 
 const cursosRoutes = require('./routes/cursos.routes');
 
@@ -31,6 +32,10 @@ app.use((err, req, res, next) => {
 app.get('/', (req, res) => {
   res.json({ servicio: 'Easy Sinfony - API de autenticacion', estado: 'activo' });
 });
+
+// Sirve la pagina web (carpeta frontend) en http://localhost:3000/app/ para probarla en local
+// con una direccion http real (YouTube no reproduce videos incrustados desde archivos abiertos con doble clic)
+app.use('/app', express.static(path.join(__dirname, '..', 'frontend')));
 
 // Todas las rutas de autenticacion quedan bajo /api/auth
 app.use('/api/auth', authRoutes);

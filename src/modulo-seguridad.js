@@ -6,8 +6,8 @@ const jwt = require('jsonwebtoken');
 const SECRET = process.env.JWT_SECRET;
 
 // Módulo de la web -> final del código de la lección en la tabla `leccion`
-// (GUI-INT / UKE-INT = Introducción, GUI-TAB / UKE-TAB = Tablaturas)
-const MODULOS = new Map([['introduccion', 'INT'], ['tablaturas', 'TAB']]);
+// (GUI-INT / UKE-INT = Introducción, GUI-TAB / UKE-TAB = Tablaturas, GUI-ACO / UKE-ACO = Acordes)
+const MODULOS = new Map([['introduccion', 'INT'], ['tablaturas', 'TAB'], ['acordes', 'ACO']]);
 const MODULO_POR_SUFIJO = new Map([...MODULOS].map(([m, s]) => [s, m]));
 
 function firmarToken(u) {                       // se usa en el login
