@@ -1027,6 +1027,11 @@ const ICONS = {
     };
   }
 
+  function partes(){
+    const uke = (getSession() || {}).instrumento === 'Ukelele';
+    return { nombre: uke ? 'ukelele' : 'guitarra', cuerdas: uke ? 4 : 6 };
+  }
+
   function acordes(){
     const uke = (getSession() || {}).instrumento === 'Ukelele';
     return {
@@ -1040,7 +1045,7 @@ const ICONS = {
   const MODULES = [
     {
       id: 'introduccion', titulo: 'Introducción', lecciones: 1,
-      video: 'SNean4MDx78',   // video de YouTube que se muestra al completar el módulo
+      video: 's57-9mpQrRQ',   // video de YouTube que se muestra al completar el módulo
       resumen: 'Conoce Easy Sinfony y lo que vas a aprender.',
       contenido: () =>
         '<h3>¿Qué es Easy Sinfony?</h3>' +
@@ -1052,8 +1057,27 @@ const ICONS = {
         '<p>Avanzas módulo por módulo: desliza para ver el siguiente. Si ya conoces un tema, puedes omitirlo.</p>'
     },
     {
+      id: 'partes', titulo: 'Partes de tu instrumento', lecciones: 1,
+      videoAntes: 'w5W91okymHQ',   // video que se muestra al abrir la lección (el mismo para guitarra y ukelele)
+      resumen: 'Conoce cada parte de tu instrumento.',
+      contenido: () => {
+        const p = partes();
+        return '<h3>Conoce tu ' + p.nombre + '</h3>' +
+          '<p>Cada parte cumple una función. Aprender sus nombres te ayudará a entender las demás lecciones.</p>' +
+          '<h3>Las partes principales</h3><ul>' +
+          '<li><strong>Cabeza o clavijero:</strong> es donde están las clavijas.</li>' +
+          '<li><strong>Clavijas:</strong> giran para tensar o aflojar las cuerdas y así afinar.</li>' +
+          '<li><strong>Cejilla:</strong> separa las cuerdas y las guía hacia el mástil.</li>' +
+          '<li><strong>Mástil y trastes:</strong> los trastes son las divisiones metálicas donde se ponen los dedos.</li>' +
+          '<li><strong>Cuerdas:</strong> tu ' + p.nombre + ' tiene ' + p.cuerdas + '.</li>' +
+          '<li><strong>Boca:</strong> el agujero por donde sale el sonido.</li>' +
+          '<li><strong>Caja de resonancia:</strong> el cuerpo, que amplifica el sonido.</li>' +
+          '<li><strong>Puente:</strong> sujeta las cuerdas al cuerpo.</li></ul>';
+      }
+    },
+    {
       id: 'afinador', tool: true, titulo: 'Afina tu instrumento',
-      videoAntes: '-vik5lPYYUo',   // video de YouTube que se muestra al abrir la lección, antes del afinador
+      videoAntes: '_NGU-SMEYnc',   // video de YouTube que se muestra al abrir la lección, antes del afinador
       resumen: 'Deja tu instrumento en tono usando el micrófono de tu dispositivo.'
     },
     {
