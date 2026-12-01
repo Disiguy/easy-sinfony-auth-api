@@ -3,6 +3,10 @@
 // La base de datos se simula (mock), por eso NO necesitan MySQL encendido.
 // Ejecutar con:  npm test
 // ---------------------------------------------------------------------
+// El login firma un token JWT con JWT_SECRET; en las pruebas no hay .env, asi que se define aqui
+// antes de cargar el controlador (modulo-seguridad lee la variable al cargarse).
+process.env.JWT_SECRET = 'clave_de_prueba';
+
 jest.mock('../src/config/db', () => ({ execute: jest.fn() }));
 
 const bcrypt = require('bcryptjs');
