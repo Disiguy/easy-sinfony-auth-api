@@ -8,12 +8,14 @@ const {
   obtenerInstrumentoUsuario,
   elegirInstrumento
 } = require('../controllers/cursos.controller');
+const { verificarToken } = require('../modulo-seguridad');
 
 const router = express.Router();
 
 router.get('/instrumentos', listarInstrumentos);
 router.get('/instrumentos/:id/lecciones', listarLecciones);
-router.get('/usuarios/instrumento', obtenerInstrumentoUsuario);
-router.put('/usuarios/instrumento', elegirInstrumento);
+// Rutas privadas: exigen token (NC-01); el usuario sale del token, no del cuerpo ni de la URL
+router.get('/usuarios/instrumento', verificarToken, obtenerInstrumentoUsuario);
+router.put('/usuarios/instrumento', verificarToken, elegirInstrumento);
 
 module.exports = router;

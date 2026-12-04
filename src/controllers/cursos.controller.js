@@ -2,8 +2,8 @@
 // Módulo 2: catálogo de instrumentos y lecciones.
 //   GET /api/instrumentos                 → lista de instrumentos
 //   GET /api/instrumentos/:id/lecciones   → lecciones de un instrumento
-//   GET /api/usuarios/instrumento?correo= → instrumento elegido por el usuario
-//   PUT /api/usuarios/instrumento         → guarda el instrumento elegido
+//   GET /api/usuarios/instrumento         → instrumento elegido por el usuario (requiere token)
+//   PUT /api/usuarios/instrumento         → guarda el instrumento elegido (requiere token)
 // ---------------------------------------------------------------------
 const pool = require('../config/db-cursos');
 
@@ -51,17 +51,15 @@ async function listarLecciones(req, res) {
 
 // Instrumento que ya eligió el usuario (null si aun no elige)
 async function obtenerInstrumentoUsuario(req, res) {
-  const correo = String(req.query.correo || '').trim();
-  if (!correo) {
-    return res.status(400).json({ exito: false, mensaje: 'Falta el correo del usuario.' });
-  }
+  // El usuario sale del token (req.usuario lo pone verificarToken), no de un correo enviado por el cliente
+  const idUsuario = req.usuario.id;
 
   try {
     const [filas] = await pool.query(
       `SELECT u.id_instrumento, i.nombre AS instrumento
        FROM usuario u
        LEFT JOIN instrumento i ON i.id_instrumento = u.id_instrumento
-       WHERE u.correo = ?`, [correo]
+       WHERE u.id_usuario = ?`, [idUsuario]
     );
     if (filas.length === 0) {
       return res.status(404).json({ exito: false, mensaje: 'Usuario no encontrado.' });
@@ -78,11 +76,12 @@ async function obtenerInstrumentoUsuario(req, res) {
 
 // Guarda el instrumento elegido por el usuario
 async function elegirInstrumento(req, res) {
-  const correo = String((req.body || {}).correo || '').trim();
+  // El usuario sale del token; solo se recibe el id_instrumento
+  const idUsuario = req.usuario.id;
   const idInstrumento = Number((req.body || {}).id_instrumento);
 
-  if (!correo || !Number.isInteger(idInstrumento) || idInstrumento <= 0) {
-    return res.status(400).json({ exito: false, mensaje: 'Debes enviar el correo y el id_instrumento.' });
+  if (!Number.isInteger(idInstrumento) || idInstrumento <= 0) {
+    return res.status(400).json({ exito: false, mensaje: 'Debes enviar el id_instrumento.' });
   }
 
   try {
@@ -93,14 +92,14 @@ async function elegirInstrumento(req, res) {
       return res.status(404).json({ exito: false, mensaje: 'El instrumento no existe.' });
     }
 
-    const [usuario] = await pool.query('SELECT id_usuario FROM usuario WHERE correo = ?', [correo]);
+    const [usuario] = await pool.query('SELECT id_usuario FROM usuario WHERE id_usuario = ?', [idUsuario]);
     if (usuario.length === 0) {
       return res.status(404).json({ exito: false, mensaje: 'Usuario no encontrado.' });
     }
 
     await pool.query(
       'UPDATE usuario SET id_instrumento = ? WHERE id_usuario = ?',
-      [idInstrumento, usuario[0].id_usuario]
+      [idInstrumento, idUsuario]
     );
     res.json({ exito: true, mensaje: 'Instrumento guardado.', id_instrumento: idInstrumento });
   } catch (error) {

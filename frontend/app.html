@@ -842,7 +842,7 @@ const ENDPOINTS = {
   register: '/api/auth/registro',   // POST → responde 201
   login:    '/api/auth/login',      // POST → responde 200
   instrumentos:      '/api/instrumentos',          // GET  → lista de instrumentos
-  usuarioInstrumento: '/api/usuarios/instrumento'  // GET (?correo=) y PUT
+  usuarioInstrumento: '/api/usuarios/instrumento'  // GET y PUT (con token)
 };
 
 // Nombres de los campos que espera tu API en el cuerpo (JSON)
@@ -998,7 +998,6 @@ const ICONS = {
     instrumentConfirm.disabled = true;
     try {
       await apiRequest('PUT', ENDPOINTS.usuarioInstrumento, {
-        correo: getSession().correo,
         id_instrumento: selectedId
       });
       updateSession({ id_instrumento: selectedId, instrumento: selectedName });
